@@ -1,0 +1,5 @@
+{
+  "typeCheckingMode": "basic",
+  "extraPaths": [".."],
+  "exclude": ["**/__pycache__", "**/.venv"]
+}

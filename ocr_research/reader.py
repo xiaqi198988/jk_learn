@@ -11,11 +11,21 @@
     docs = reader.load_data("data/natural_scene.png")
 """
 
+from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, override
 
 from llama_index.core.readers.base import BaseReader
 from llama_index.core.schema import Document
+
+
+@dataclass
+class _OCRResult:
+    """单张图像一次 OCR 推理的结构化结果（texts / scores / boxes 三者对齐）。"""
+
+    texts: list[str] = field(default_factory=list)
+    scores: list[float] = field(default_factory=list)
+    boxes: list[list[int]] = field(default_factory=list)
 
 
 class ImageOCRReader(BaseReader):
@@ -29,6 +39,16 @@ class ImageOCRReader(BaseReader):
         avg_confidence: 平均识别置信度（0~1）
         image_width / image_height: 图像像素尺寸（附加信息）
     """
+
+    ocr_model: str
+    language: str
+    text_detection_model_name: str
+    text_recognition_model_name: str
+    use_textline_orientation: bool
+    enable_mkldnn: bool
+    verbose: bool
+    # paddleocr 未提供类型存根，推理器实例的类型边界无法精确表达，故用 Any
+    _ocr: Any
 
     def __init__(
         self,
@@ -61,7 +81,7 @@ class ImageOCRReader(BaseReader):
         self.use_textline_orientation = use_textline_orientation
         self.enable_mkldnn = enable_mkldnn
         self.verbose = verbose
-        self._ocr: Any = None  # PaddleOCR 实例（惰性加载，仅首次调用时创建）
+        self._ocr = None  # PaddleOCR 实例
 
     # ------------------------------------------------------------------
     # 内部工具
@@ -90,31 +110,30 @@ class ImageOCRReader(BaseReader):
                 self._ocr = PaddleOCR(lang=self.language, **common_kwargs)
         return self._ocr
 
-    def _extract(self, image_path: str) -> Dict[str, List]:
-        """执行 OCR，返回 {texts, scores, boxes} 三个对齐列表。
+    def _extract(self, image_path: str) -> _OCRResult:
+        """执行 OCR，返回 texts / scores / boxes 三个对齐列表。
 
         box 为 [x_min, y_min, x_max, y_max] 的整数包围盒。
         """
         ocr = self._get_ocr()
-        result = ocr.predict(image_path)[0]
-        payload = result.json["res"]
+        payload = ocr.predict(image_path)[0].json["res"]
 
-        texts: List[str] = list(payload.get("rec_texts", []))
-        scores: List[float] = [float(s) for s in payload.get("rec_scores", [])]
+        texts = [str(t) for t in payload.get("rec_texts", [])]
+        scores = [float(s) for s in payload.get("rec_scores", [])]
 
-        boxes: List[List[int]] = []
+        boxes: list[list[int]] = []
         for poly in payload.get("dt_polys", []):
-            xs = [p[0] for p in poly]
-            ys = [p[1] for p in poly]
+            xs = [float(p[0]) for p in poly]
+            ys = [float(p[1]) for p in poly]
             boxes.append([int(min(xs)), int(min(ys)), int(max(xs)), int(max(ys))])
 
-        return {"texts": texts, "scores": scores, "boxes": boxes}
+        return _OCRResult(texts=texts, scores=scores, boxes=boxes)
 
     def _to_document(
-        self, image_path: Path, extracted: Dict[str, List], extra_info: Optional[Dict] = None
+        self, image_path: Path, extracted: _OCRResult, extra_info: dict[str, Any] | None = None
     ) -> Document:
         """把 OCR 结果组装成一个 Document（含元数据）。"""
-        texts, scores = extracted["texts"], extracted["scores"]
+        texts, scores = extracted.texts, extracted.scores
 
         try:
             from PIL import Image
@@ -124,7 +143,7 @@ class ImageOCRReader(BaseReader):
         except Exception:
             width = height = -1
 
-        metadata: Dict[str, Any] = {
+        metadata: dict[str, Any] = {
             "image_path": str(image_path.resolve()),
             "ocr_model": self.ocr_model,
             "language": self.language,
@@ -136,22 +155,23 @@ class ImageOCRReader(BaseReader):
         if extra_info:
             metadata.update(extra_info)
 
-        # 文本块按检测顺序以换行拼接；保留低置信度过滤由上层自行决定
+        # 文本块按检测顺序以换行拼接；低置信度过滤由上层自行决定
         doc_text = "\n".join(texts) if texts else ""
         return Document(text=doc_text, metadata=metadata)
 
     # ------------------------------------------------------------------
     # BaseReader 接口
     # ------------------------------------------------------------------
+    @override
     def load_data(
         self,
-        file_path: str,
-        extra_info: Optional[Dict] = None,
-    ) -> List[Document]:
+        file_path: str | Path,
+        extra_info: dict[str, Any] | None = None,
+    ) -> list[Document]:
         """读取一张图像，返回包含 OCR 文本的 Document 列表。
 
         Args:
-            file_path: 图像文件的路径。
+            file_path: 图像文件的路径（str 或 Path 均可）。
             extra_info: 需要合并进 metadata 的额外字段。
         """
         path = Path(file_path)

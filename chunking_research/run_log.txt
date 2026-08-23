@@ -1,0 +1,91 @@
+[load] 共加载 3 篇文档
+       - ai_industry.md: 2321 字符
+       - climate_change.md: 2341 字符
+       - quantum_computing.md: 2166 字符
+
+[build] Sentence cs=128 ov=0: 102 个节点, 平均 66 字符/节点
+     [Q] 量子纠缠是什么？它在量子计算中有什么作用？...  hit=True  redundancy=361 chars
+     [Q] 根据 IPCC 第六次评估报告，全球温度上升了多少？二氧化碳浓度达到多少？...  hit=True  redundancy=327 chars
+     [Q] 什么是检索增强生成（RAG）？它有什么作用？...  hit=True  redundancy=395 chars
+
+[build] Sentence cs=128 ov=50: 114 个节点, 平均 70 字符/节点
+     [Q] 量子纠缠是什么？它在量子计算中有什么作用？...  hit=True  redundancy=354 chars
+     [Q] 根据 IPCC 第六次评估报告，全球温度上升了多少？二氧化碳浓度达到多少？...  hit=True  redundancy=325 chars
+     [Q] 什么是检索增强生成（RAG）？它有什么作用？...  hit=True  redundancy=421 chars
+
+[build] Sentence cs=256 ov=0: 42 个节点, 平均 161 字符/节点
+     [Q] 量子纠缠是什么？它在量子计算中有什么作用？...  hit=True  redundancy=744 chars
+     [Q] 根据 IPCC 第六次评估报告，全球温度上升了多少？二氧化碳浓度达到多少？...  hit=True  redundancy=801 chars
+     [Q] 什么是检索增强生成（RAG）？它有什么作用？...  hit=True  redundancy=933 chars
+
+[build] Sentence cs=256 ov=50: 46 个节点, 平均 157 字符/节点
+     [Q] 量子纠缠是什么？它在量子计算中有什么作用？...  hit=True  redundancy=858 chars
+     [Q] 根据 IPCC 第六次评估报告，全球温度上升了多少？二氧化碳浓度达到多少？...  hit=True  redundancy=684 chars
+     [Q] 什么是检索增强生成（RAG）？它有什么作用？...  hit=True  redundancy=731 chars
+
+[build] Sentence cs=512 ov=50: 20 个节点, 平均 351 字符/节点
+     [Q] 量子纠缠是什么？它在量子计算中有什么作用？...  hit=True  redundancy=1899 chars
+     [Q] 根据 IPCC 第六次评估报告，全球温度上升了多少？二氧化碳浓度达到多少？...  hit=True  redundancy=1555 chars
+     [Q] 什么是检索增强生成（RAG）？它有什么作用？...  hit=True  redundancy=1909 chars
+
+[build] Sentence cs=512 ov=200: 26 个节点, 平均 396 字符/节点
+     [Q] 量子纠缠是什么？它在量子计算中有什么作用？...  hit=True  redundancy=2211 chars
+     [Q] 根据 IPCC 第六次评估报告，全球温度上升了多少？二氧化碳浓度达到多少？...  hit=True  redundancy=1974 chars
+     [Q] 什么是检索增强生成（RAG）？它有什么作用？...  hit=True  redundancy=1932 chars
+Metadata length (32) is close to chunk size (64). Resulting chunks are less than 50 tokens. Consider increasing the chunk size or decreasing the size of your metadata to avoid this.
+Metadata length (31) is close to chunk size (64). Resulting chunks are less than 50 tokens. Consider increasing the chunk size or decreasing the size of your metadata to avoid this.
+Metadata length (34) is close to chunk size (64). Resulting chunks are less than 50 tokens. Consider increasing the chunk size or decreasing the size of your metadata to avoid this.
+
+[build] Token cs=64 ov=8: 346 个节点, 平均 26 字符/节点
+     [Q] 量子纠缠是什么？它在量子计算中有什么作用？...  hit=True  redundancy=122 chars
+     [Q] 根据 IPCC 第六次评估报告，全球温度上升了多少？二氧化碳浓度达到多少？...  hit=True  redundancy=148 chars
+     [Q] 什么是检索增强生成（RAG）？它有什么作用？...  hit=True  redundancy=130 chars
+
+[build] Token cs=128 ov=16: 104 个节点, 平均 78 字符/节点
+     [Q] 量子纠缠是什么？它在量子计算中有什么作用？...  hit=True  redundancy=386 chars
+     [Q] 根据 IPCC 第六次评估报告，全球温度上升了多少？二氧化碳浓度达到多少？...  hit=True  redundancy=396 chars
+     [Q] 什么是检索增强生成（RAG）？它有什么作用？...  hit=True  redundancy=374 chars
+
+[build] Token cs=256 ov=32: 42 个节点, 平均 171 字符/节点
+     [Q] 量子纠缠是什么？它在量子计算中有什么作用？...  hit=True  redundancy=926 chars
+     [Q] 根据 IPCC 第六次评估报告，全球温度上升了多少？二氧化碳浓度达到多少？...  hit=True  redundancy=842 chars
+     [Q] 什么是检索增强生成（RAG）？它有什么作用？...  hit=True  redundancy=795 chars
+
+[build] SentenceWindow ws=1: 117 个节点, 平均 57 字符/节点
+     [Q] 量子纠缠是什么？它在量子计算中有什么作用？...  hit=True  redundancy=734 chars
+     [Q] 根据 IPCC 第六次评估报告，全球温度上升了多少？二氧化碳浓度达到多少？...  hit=True  redundancy=1008 chars
+     [Q] 什么是检索增强生成（RAG）？它有什么作用？...  hit=True  redundancy=985 chars
+
+[build] SentenceWindow ws=3: 117 个节点, 平均 57 字符/节点
+     [Q] 量子纠缠是什么？它在量子计算中有什么作用？...  hit=True  redundancy=1657 chars
+     [Q] 根据 IPCC 第六次评估报告，全球温度上升了多少？二氧化碳浓度达到多少？...  hit=True  redundancy=2016 chars
+     [Q] 什么是检索增强生成（RAG）？它有什么作用？...  hit=True  redundancy=2123 chars
+
+[build] SentenceWindow ws=5: 117 个节点, 平均 57 字符/节点
+     [Q] 量子纠缠是什么？它在量子计算中有什么作用？...  hit=True  redundancy=2516 chars
+     [Q] 根据 IPCC 第六次评估报告，全球温度上升了多少？二氧化碳浓度达到多少？...  hit=True  redundancy=3004 chars
+     [Q] 什么是检索增强生成（RAG）？它有什么作用？...  hit=True  redundancy=3112 chars
+
+[build] Markdown: 22 个节点, 平均 307 字符/节点
+     [Q] 量子纠缠是什么？它在量子计算中有什么作用？...  hit=True  redundancy=1637 chars
+     [Q] 根据 IPCC 第六次评估报告，全球温度上升了多少？二氧化碳浓度达到多少？...  hit=True  redundancy=1955 chars
+     [Q] 什么是检索增强生成（RAG）？它有什么作用？...  hit=True  redundancy=2057 chars
+
+====================================================================================================
+实验结果汇总
+====================================================================================================
+配置                         节点数    平均节点字符    检索命中    回答质量       上下文冗余(字符)
+------------------------------------------------------------------------
+Token cs=64 ov=8           346        26     1.0    4.67             133
+Token cs=256 ov=32          42       171     1.0    4.67             854
+SentenceWindow ws=3        117        57     1.0    4.67            1932
+Markdown                    22       307     1.0    4.67            1883
+SentenceWindow ws=5        117        57     1.0    4.33            2877
+Sentence cs=128 ov=0       102        66     1.0     4.0             361
+Sentence cs=128 ov=50      114        70     1.0     4.0             367
+Sentence cs=256 ov=0        42       161     1.0     4.0             826
+Token cs=128 ov=16         104        78     1.0     4.0             385
+SentenceWindow ws=1        117        57     1.0     4.0             909
+Sentence cs=256 ov=50       46       157     1.0    3.67             758
+Sentence cs=512 ov=50       20       351     1.0    3.67            1788
+Sentence cs=512 ov=200      26       396     1.0    3.67            2039

@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# 运行产物
+data/index_storage/
+*.log
+
+# IDE
+.idea/
+.vscode/
+CODEBUDDY.md

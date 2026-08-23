@@ -1,0 +1,19 @@
+[project]
+name = "week03-homework"
+version = "0.1.0"
+description = "第三周作业：LlamaIndex 句子切片检索 + PaddleOCR 多模态加载"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+	"python-dotenv",
+	# ---- chunking_research（作业一）----
+	"llama-index-core",
+	"llama-index-llms-openai-like",
+	"llama-index-llms-dashscope",
+	"llama-index-embeddings-dashscope",
+	"llama-index-readers-file",
+	"nltk",
+	# ---- ocr_research（作业二，按需启用）----
+	# "paddlepaddle",
+	# "paddleocr",
+]
